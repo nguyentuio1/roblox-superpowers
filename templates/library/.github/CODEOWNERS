@@ -1,0 +1,6 @@
+*               @{{GITHUB_ORG}}/maintainers
+/src/           @{{GITHUB_ORG}}/maintainers
+/tests/         @{{GITHUB_ORG}}/maintainers
+/.github/       @{{GITHUB_ORG}}/devops
+wally.toml      @{{GITHUB_ORG}}/maintainers
+SECURITY.md     @{{GITHUB_ORG}}/security
