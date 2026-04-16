@@ -1,0 +1,15 @@
+# Extends the built-in Roblox stdlib with deny-rules for dangerous primitives.
+# Apply alongside std = "roblox+roblox-security-stdlib".
+
+[selene]
+base = "roblox"
+
+# Deny: arbitrary code execution
+[globals."loadstring"]
+args = []
+# Marked removed → Selene will flag any use.
+removed = true
+
+# Deny: dynamic model injection (asset-ID backdoor vector)
+# We cannot statically enforce "constant only" via stdlib, so we wrap `require`
+# in a companion lint. Scaffolding adds a custom lint file below.
