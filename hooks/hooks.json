@@ -1,3 +1,11 @@
 {
-  "hooks": []
+  "hooks": [
+    {
+      "event": "session-start",
+      "command": {
+        "bash": "hooks/session-start/detect-roblox.sh",
+        "windows": "hooks/session-start/detect-roblox.cmd"
+      }
+    }
+  ]
 }

@@ -1,0 +1,6 @@
+{
+  "skill": "hooks-session-start",
+  "scenario": "prints notice when default.project.json exists",
+  "input": { "cwd": "tests/fixtures/roblox-cwd" },
+  "expected": { "exit_code": 0, "stdout_contains": "Roblox project detected" }
+}

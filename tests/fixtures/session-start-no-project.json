@@ -1,0 +1,6 @@
+{
+  "skill": "hooks-session-start",
+  "scenario": "prints nothing when not in a Roblox project",
+  "input": { "cwd": "tests/fixtures/empty-cwd" },
+  "expected": { "exit_code": 0, "stdout_contains": "" }
+}
