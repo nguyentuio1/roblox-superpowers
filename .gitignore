@@ -1,0 +1,27 @@
+# Roblox / Luau
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+build/
+Packages/
+ServerPackages/
+DevPackages/
+
+# Toolchain
+.lune/
+.luau-analyze/
+*.luaurc.bak
+
+# Node / editor
+node_modules/
+.vscode/*.log
+.idea/
+.DS_Store
+
+# Plugin-local
+.roblox-superpowers/checkpoints/
+*.local.json
+
+# OS
+Thumbs.db
