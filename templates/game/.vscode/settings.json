@@ -1,0 +1,10 @@
+{
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "JohnnyMorganz.stylua",
+    "files.eol": "\n",
+    "files.insertFinalNewline": true,
+    "files.trimTrailingWhitespace": true,
+    "luau-lsp.require.mode": "relativeToFile",
+    "luau-lsp.sourcemap.enabled": true,
+    "luau-lsp.diagnostics.strictDatamodelTypes": true
+}

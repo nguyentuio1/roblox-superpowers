@@ -1,0 +1,6 @@
+<Choose a license at scaffold time. Suggested:>
+- MIT: permissive, most common for Roblox indie work.
+- Apache-2.0: permissive + patent grant.
+- GPL-3.0: copyleft (consider carefully — affects distribution of modified versions).
+
+Scaffolding skill prompts for the choice and writes LICENSE accordingly.
