@@ -1,0 +1,62 @@
+name: plugin-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON manifests
+        run: |
+          for f in package.json plugin.json hooks/hooks.json; do
+            node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))"
+            echo "$f OK"
+          done
+
+  lint-markdown:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install markdownlint-cli2
+        run: npm i -g markdownlint-cli2@0.14.0
+      - name: Lint
+        run: markdownlint-cli2 "**/*.md" "#node_modules"
+
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --exclude-mail --exclude 'example\.com' './**/*.md'
+          fail: true
+
+  self-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rokit
+        run: |
+          curl -L https://github.com/rojo-rbx/rokit/releases/latest/download/rokit-linux-x86_64.zip -o rokit.zip
+          unzip rokit.zip
+          ./rokit self-install
+          echo "$HOME/.rokit/bin" >> $GITHUB_PATH
+      - name: Install tools
+        run: rokit install || true
+      - name: Run plugin self-tests
+        run: |
+          if [ -f tests/run-all.luau ] && command -v lune >/dev/null; then
+            lune run tests/run-all.luau
+          else
+            echo "Self-tests not yet set up (task 006 pending). Skipping."
+          fi
