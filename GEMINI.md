@@ -9,11 +9,13 @@ Gemini CLI loads skills via the `activate_skill` tool. Skill metadata is discove
 3. **Tier 3 changes REQUIRE human playtest confirmation before commit.** No exceptions.
 4. **Never edit scripts in Studio via MCP.** Rojo is the single source of truth for scripts.
 5. **Strict Luau (`--!strict`)** required at the top of all new modules.
-6. **Conventional Commits** required.
-7. **Never bypass git hooks** without explicit human approval.
+6. **Conventional Commits** required. Allowed types: `feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`, `perf:`, `ci:`, `build:`, `style:`, `revert:`.
+7. **Never bypass git hooks** (including `--no-verify`, `HUSKY=0`, or disabling `core.hooksPath`) without explicit human approval.
 
 ## MCP permissions
-Same as CLAUDE.md.
+- **Inspector edition (read-only)**: safe default for all engineers. 21 tools including playtest control.
+- **Standard edition**: maintainers only. Even then, never edits scripts — Rojo is the single source of truth for scripts.
+- **CI**: no MCP connection. CI runs Lune only.
 
 ## Tool-name mapping
 Read tool-name mappings from `references/` inside each skill.

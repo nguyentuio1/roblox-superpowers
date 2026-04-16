@@ -8,8 +8,8 @@ These rules are agent-neutral. If you are Claude Code see `CLAUDE.md`. If you ar
 3. **Tier 3 changes REQUIRE human playtest confirmation before commit.** You cannot see the 3D world. Do not claim visual work is "done" on your own.
 4. **Never edit scripts in Studio via MCP.** Rojo is the single source of truth for scripts.
 5. **Strict Luau (`--!strict`)** required at the top of all new modules.
-6. **Conventional Commits** required.
-7. **Never bypass git hooks** without explicit human approval.
+6. **Conventional Commits** required. Allowed types: `feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`, `perf:`, `ci:`, `build:`, `style:`, `revert:`.
+7. **Never bypass git hooks** (including `--no-verify`, `HUSKY=0`, or disabling `core.hooksPath`) without explicit human approval.
 
 ## Tool-name mapping
 If your tool naming differs from Claude Code's (Read, Edit, Write, Bash, Grep, Glob), consult `references/` inside each skill:
@@ -18,7 +18,9 @@ If your tool naming differs from Claude Code's (Read, Edit, Write, Bash, Grep, G
 - `references/minimax-tools.md`
 
 ## MCP permissions
-Same as CLAUDE.md.
+- **Inspector edition (read-only)**: safe default for all engineers. 21 tools including playtest control.
+- **Standard edition**: maintainers only. Even then, never edits scripts — Rojo is the single source of truth for scripts.
+- **CI**: no MCP connection. CI runs Lune only.
 
 ## If skill loading is unsupported
 Skills are written to be executable by following the markdown instructions directly. Open the skill's `AGENTS.md` file and follow its steps in order.
