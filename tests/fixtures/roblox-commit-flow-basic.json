@@ -1,0 +1,6 @@
+{
+  "skill": "roblox-commit-flow",
+  "scenario": "skill structure exists",
+  "input": {},
+  "expected": { "skill_invoked": "roblox-commit-flow" }
+}
