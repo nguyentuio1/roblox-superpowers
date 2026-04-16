@@ -1,0 +1,15 @@
+/build
+/Packages
+/ServerPackages
+/DevPackages
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+*.lock.json
+.lune/
+.luau-analyze/
+.roblox-superpowers/checkpoints/
+.DS_Store
+Thumbs.db
+.vscode/*.log
