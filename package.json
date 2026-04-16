@@ -1,0 +1,27 @@
+{
+  "name": "roblox-superpowers",
+  "version": "0.1.0",
+  "description": "Team-grade Roblox dev workflow plugin for Claude Code and other CLI agents. Extends superpowers with scaffolding, MCP-driven state reading, Luau TDD, security checks, visual-verification gating, and commit/PR/CI integration.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/<user>/roblox-superpowers"
+  },
+  "keywords": [
+    "claude-code",
+    "claude-code-plugin",
+    "roblox",
+    "luau",
+    "rojo",
+    "wally",
+    "lune",
+    "jest-lua",
+    "selene",
+    "stylua",
+    "tdd",
+    "superpowers"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

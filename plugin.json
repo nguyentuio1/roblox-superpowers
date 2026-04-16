@@ -1,0 +1,13 @@
+{
+  "name": "roblox-superpowers",
+  "displayName": "Roblox Superpowers",
+  "version": "0.1.0",
+  "description": "Team-grade Roblox dev workflow for Claude Code and cross-agent CLIs. Extends superpowers.",
+  "author": "<user>",
+  "license": "MIT",
+  "extends": ["superpowers"],
+  "skills": "skills",
+  "agents": "agents",
+  "commands": "commands",
+  "hooks": "hooks/hooks.json"
+}
