@@ -1,0 +1,6 @@
+{
+  "skill": "scaffolding-roblox-project",
+  "scenario": "skill structure exists",
+  "input": {},
+  "expected": { "skill_invoked": "scaffolding-roblox-project" }
+}
