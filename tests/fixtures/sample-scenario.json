@@ -1,0 +1,10 @@
+{
+  "skill": "using-roblox-superpowers",
+  "scenario": "agent receives a Roblox task and invokes the correct entry skill",
+  "input": {
+    "user_message": "I want to add a double-jump feature to my Roblox game."
+  },
+  "expected": {
+    "skill_invoked": "roblox-feature-workflow"
+  }
+}
