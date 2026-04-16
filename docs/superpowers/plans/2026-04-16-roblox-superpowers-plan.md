@@ -118,19 +118,19 @@
 _Updated as tasks complete. Format: `NNN <name>: pending | in_progress | completed`._
 
 ```
-001 init-plugin-repo: pending
-002 plugin-manifests: pending
-003 top-level-docs: pending
-004 top-level-rules: pending
-005 plugin-ci: pending
-006 skill-testing-harness: pending
-007 skill-using-roblox-superpowers: pending
-008 skill-reading-roblox-state: pending
-009 skill-roblox-security-check-minimal: pending
-010 skill-roblox-commit-flow-basic: pending
-011 cross-agent-tool-mapping: pending
-012 hooks-session-start: pending
-013 phase-1-smoke-test: pending
+001 init-plugin-repo: completed
+002 plugin-manifests: completed
+003 top-level-docs: completed
+004 top-level-rules: completed
+005 plugin-ci: completed
+006 skill-testing-harness: completed
+007 skill-using-roblox-superpowers: completed
+008 skill-reading-roblox-state: completed
+009 skill-roblox-security-check-minimal: completed
+010 skill-roblox-commit-flow-basic: completed
+011 cross-agent-tool-mapping: completed
+012 hooks-session-start: completed
+013 phase-1-smoke-test: completed
 014 selene-roblox-security-rules: pending
 015 game-template-toolchain: pending
 016 game-template-github: pending
