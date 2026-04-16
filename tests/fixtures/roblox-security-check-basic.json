@@ -1,0 +1,6 @@
+{
+  "skill": "roblox-security-check",
+  "scenario": "skill structure exists",
+  "input": {},
+  "expected": { "skill_invoked": "roblox-security-check" }
+}
