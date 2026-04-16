@@ -1,0 +1,48 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rokit
+        uses: CompeyDev/setup-rokit@v0.1.2
+
+      - name: Install project tools
+        run: rokit install
+
+      - name: Install Wally deps
+        run: wally install
+
+      - name: Selene
+        run: selene src tests
+
+      - name: StyLua check
+        run: stylua --check src tests
+
+      - name: gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
+        continue-on-error: false
+
+      - name: Lune tests
+        run: lune run tests/run-all.luau
+
+      - name: Strict Luau check
+        run: |
+          missing=$(find src -name '*.luau' -exec sh -c 'head -n1 "$1" | grep -q "^--!strict" || echo "$1"' _ {} \;)
+          if [ -n "$missing" ]; then
+            echo "::error::Files missing --!strict:"
+            echo "$missing"
+            exit 1
+          fi

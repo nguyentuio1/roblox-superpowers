@@ -1,0 +1,15 @@
+# Repository CODEOWNERS
+# See https://docs.github.com/en/repositories/managing-your-repositories-settings-and-security/customizing-your-repository/about-code-owners
+
+# Defaults
+*                   @{{GITHUB_ORG}}/engineering
+
+# Ownership by area
+/src/server/        @{{GITHUB_ORG}}/backend
+/src/client/        @{{GITHUB_ORG}}/frontend
+/src/shared/        @{{GITHUB_ORG}}/engineering
+/tests/             @{{GITHUB_ORG}}/qa @{{GITHUB_ORG}}/engineering
+/.github/           @{{GITHUB_ORG}}/devops
+/selene.toml        @{{GITHUB_ORG}}/security
+/wally.toml         @{{GITHUB_ORG}}/tech-leads
+SECURITY.md         @{{GITHUB_ORG}}/security

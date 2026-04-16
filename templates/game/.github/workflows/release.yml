@@ -1,0 +1,42 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rokit
+        uses: CompeyDev/setup-rokit@v0.1.2
+
+      - name: Install tools
+        run: rokit install
+
+      - name: Build place file
+        run: |
+          wally install
+          rojo build default.project.json -o build/game.rbxlx
+
+      - name: Extract release notes
+        id: notes
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          notes=$(awk "/## \[${tag#v}\]/,/## \[/" CHANGELOG.md | sed '$d')
+          {
+            echo "notes<<EOF"
+            echo "$notes"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          body: ${{ steps.notes.outputs.notes }}
+          files: build/game.rbxlx
