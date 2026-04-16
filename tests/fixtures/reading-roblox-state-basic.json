@@ -1,0 +1,6 @@
+{
+  "skill": "reading-roblox-state",
+  "scenario": "skill structure exists",
+  "input": {},
+  "expected": { "skill_invoked": "reading-roblox-state" }
+}
