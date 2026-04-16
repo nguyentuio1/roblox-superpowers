@@ -1,0 +1,23 @@
+std = "roblox+roblox-security-stdlib"
+exclude = ["Packages", "DevPackages", "ServerPackages"]
+
+[config]
+unused_variable = "deny"
+global_usage = "deny"
+deprecated = "deny"
+almost_swapped = "deny"
+bad_string_escape = "deny"
+divide_by_zero = "deny"
+empty_if = "warn"
+empty_loop = "warn"
+high_cyclomatic_complexity = { threshold = 15 }
+incorrect_standard_library_use = "deny"
+mismatched_arg_count = "deny"
+multiple_statements = "deny"
+must_use = "deny"
+parenthese_conditions = "warn"
+shadowing = "deny"
+suspicious_reverse_loop = "deny"
+type_check_inside_call = "deny"
+undefined_variable = "deny"
+unscoped_variables = "deny"

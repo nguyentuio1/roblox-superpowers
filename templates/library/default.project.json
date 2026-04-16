@@ -1,0 +1,15 @@
+{
+    "name": "{{PROJECT_NAME}}",
+    "tree": {
+        "$className": "DataModel",
+        "ReplicatedStorage": {
+            "$className": "ReplicatedStorage",
+            "{{PROJECT_NAME}}": {
+                "$path": "src"
+            },
+            "Packages": {
+                "$path": "Packages"
+            }
+        }
+    }
+}
