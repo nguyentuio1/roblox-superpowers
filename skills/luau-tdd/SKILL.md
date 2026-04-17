@@ -102,6 +102,14 @@ That's the design talking. If you can't cleanly test without huge setup or 10 mo
 
 Tier 2 tests use the exact same Jest-Lua API; only the runner differs. Keep logic pure when possible so it stays in Tier 1.
 
+## Automated classification hint
+
+```bash
+lune run skills/luau-tdd/scripts/classify-tier.luau --from-staged
+```
+
+This analyses staged Luau files and writes a recommended tier to `.roblox-superpowers/checkpoints/latest/tier-classification.json`. **The recommendation is a hint, not a ruling.** Final tier is your call (and the human's if ambiguous).
+
 ## Tier 2 execution (Studio via MCP)
 
 For tests that need Roblox services, run via MCP. Sequence in `references/tier-2-protocol.md`.
