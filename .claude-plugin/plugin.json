@@ -1,0 +1,25 @@
+{
+  "name": "roblox-superpowers",
+  "description": "Team-grade Roblox dev workflow for Claude Code: scaffolding, MCP-driven state reading, Luau TDD, security checks, visual-verification gating, and commit/PR/CI integration. Extends superpowers.",
+  "version": "1.0.0",
+  "author": {
+    "name": "nguyentuio1"
+  },
+  "homepage": "https://github.com/nguyentuio1/roblox-superpowers",
+  "repository": "https://github.com/nguyentuio1/roblox-superpowers",
+  "license": "MIT",
+  "keywords": [
+    "roblox",
+    "luau",
+    "rojo",
+    "wally",
+    "lune",
+    "tdd",
+    "skills",
+    "superpowers",
+    "mcp",
+    "jest-lua",
+    "selene",
+    "stylua"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "roblox-superpowers",
+  "description": "Roblox development workflow plugin marketplace",
+  "owner": {
+    "name": "nguyentuio1"
+  },
+  "plugins": [
+    {
+      "name": "roblox-superpowers",
+      "description": "Team-grade Roblox dev workflow: scaffolding, MCP state reading, Luau TDD, security checks, visual-tier gate, commit/PR/CI. Extends superpowers.",
+      "version": "1.0.0",
+      "source": "./",
+      "author": {
+        "name": "nguyentuio1"
+      }
+    }
+  ]
+}
