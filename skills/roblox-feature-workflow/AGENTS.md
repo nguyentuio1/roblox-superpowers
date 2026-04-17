@@ -84,11 +84,14 @@ For each stage in order:
 
 ## Failure recovery
 
-- **Tier 1/2 test fails 3 times without progress** → stop, show output, ask human.
-- **gitleaks hit** → HARD STOP, do not push.
+See `references/failure-playbook.md` for the full enumerated policy. Summary of non-negotiables:
+
+- **Test fails 3x without progress** → stop, dump output, ask human.
+- **gitleaks hit** → HARD STOP. Incident response only.
 - **Tier 3 change without confirmation** → refuse to commit.
-- **CI failure** → report, suggest remediation, do not retry automatically.
-- **MCP disconnect mid-run** → stop; checkpoint directory preserves partial state.
+- **MCP disconnect** → checkpoint-preserving stop; reconnect and re-read context before resuming.
+- **CI failure** → report, do not auto-merge.
+- **Hook bypass request** → require explicit justification, record it.
 
 ## Do not
 
