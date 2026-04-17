@@ -1,0 +1,6 @@
+{
+  "skill": "release-roblox-project",
+  "scenario": "skill structure exists",
+  "input": {},
+  "expected": { "skill_invoked": "release-roblox-project" }
+}
