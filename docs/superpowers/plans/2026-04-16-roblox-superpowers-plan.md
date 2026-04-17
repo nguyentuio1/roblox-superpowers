@@ -167,6 +167,6 @@ _Updated as tasks complete. Format: `NNN <name>: pending | in_progress | complet
 047 drift-detection: completed
 048 integrate-superpowers-subskills: completed
 049 full-e2e-roblox-feature: completed
-050 readme-usage-examples: pending
-051 v1-release-prep: pending
+050 readme-usage-examples: completed
+051 v1-release-prep: completed
 ```
