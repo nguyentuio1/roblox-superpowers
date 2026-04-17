@@ -1,0 +1,6 @@
+{
+  "skill": "roblox-feature-workflow",
+  "scenario": "skill structure exists",
+  "input": {},
+  "expected": { "skill_invoked": "roblox-feature-workflow" }
+}
