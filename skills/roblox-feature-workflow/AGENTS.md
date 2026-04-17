@@ -30,6 +30,10 @@ Drives the complete pipeline. Reads input as a natural-language feature descript
   [2] reading-roblox-state (MCP reads)
       → checkpoints/<id>/context.json  (file tree, selection, relevant scripts)
             ▼
+  [2a] Check for drift
+       → lune run skills/reading-roblox-state/scripts/check-drift.luau ...
+       → if drift.json reports drift > 0, STOP and ask human which side to keep
+            ▼
   [3] Propose approach (briefly — 2-3 sentences, no brainstorming unless asked)
       → user confirms or redirects
             ▼

@@ -53,6 +53,22 @@ Ping the MCP server first. If unreachable, stop and tell the human how to fix it
 
 Always echo back what you read to the human in a brief summary before acting on it.
 
+## Drift detection
+
+Before starting a new feature run, verify there's no divergence between Studio and git:
+
+```bash
+# Agent discovers paths to check (e.g., via get_file_tree), then:
+lune run skills/reading-roblox-state/scripts/check-drift.luau '["src/server/init.server.luau","src/shared/init.luau"]'
+```
+
+The script prints the protocol the agent follows with MCP. If drift is detected (Studio content != git content for a tracked script), the orchestrator stops and asks the human which source of truth to keep.
+
+Drift is always an anomaly. The cause is usually one of:
+1. Someone edited a script in Studio directly (violates "Rojo owns scripts").
+2. Rojo's watch process crashed.
+3. A Standard-edition MCP session wrote to a script (forbidden — see SECURITY.md).
+
 ## Do not
 
 - **Do not use write tools.** Even if the MCP edition is Standard, writes to scripts bypass Rojo and cause drift. Use Rojo (edit the `.luau` file locally) for persistent script changes.
