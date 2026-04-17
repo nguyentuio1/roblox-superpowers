@@ -1,0 +1,6 @@
+{
+  "skill": "verifying-visual-tier",
+  "scenario": "skill structure exists",
+  "input": {},
+  "expected": { "skill_invoked": "verifying-visual-tier" }
+}
