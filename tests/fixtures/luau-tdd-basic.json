@@ -1,0 +1,6 @@
+{
+  "skill": "luau-tdd",
+  "scenario": "skill structure exists",
+  "input": {},
+  "expected": { "skill_invoked": "luau-tdd" }
+}
