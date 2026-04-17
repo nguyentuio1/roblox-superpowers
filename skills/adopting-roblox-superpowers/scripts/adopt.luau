@@ -119,4 +119,12 @@ if not fs.isFile(target .. "/.roblox-superpowers/rule-pack-version") then
     fs.writeFile(target .. "/.roblox-superpowers/rule-pack-version", "1.0.0\n")
 end
 
+-- Install git hooks if .git exists
+if fs.isDir(target .. "/.git") then
+    local r = process.spawn("lune", { "run", pluginRoot .. "/hooks/install-hooks.luau", target })
+    if not r.ok then
+        print("WARN: git hooks install failed; run hooks/install-hooks.luau manually later")
+    end
+end
+
 print(`Applied {created + mkdirs} changes. {skipped} existing files left untouched.`)

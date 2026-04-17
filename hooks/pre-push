@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# roblox-superpowers pre-push hook.
+# git passes: <local-ref> <local-sha> <remote-ref> <remote-sha>  (one per line on stdin)
+
+fail=0
+
+echo "→ gitleaks (full history of pushed commits)..."
+if command -v gitleaks >/dev/null 2>&1; then
+    while read -r local_ref local_sha remote_ref remote_sha; do
+        if [ "$local_sha" = "0000000000000000000000000000000000000000" ]; then
+            # Deletion — nothing to scan
+            continue
+        fi
+        if [ "$remote_sha" = "0000000000000000000000000000000000000000" ]; then
+            # New branch — scan from root to local_sha
+            range="$local_sha"
+        else
+            range="$remote_sha..$local_sha"
+        fi
+        echo "  scanning $range"
+        gitleaks detect --log-opts="$range" --redact --no-banner || fail=1
+    done
+else
+    echo "  WARN gitleaks not installed (install via rokit install or separately)"
+fi
+
+echo "→ Lune tests..."
+if command -v lune >/dev/null 2>&1; then
+    lune run tests/run-all.luau || fail=1
+fi
+
+if [ $fail -ne 0 ]; then
+    echo ""
+    echo "pre-push failed."
+    echo "   gitleaks hit → rotate the secret, rewrite history if necessary (git filter-repo)."
+    echo "   Test failure → fix, commit, push again."
+    echo "   DO NOT --no-verify without team approval."
+    exit 1
+fi
+
+echo "pre-push checks passed"

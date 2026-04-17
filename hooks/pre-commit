@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# roblox-superpowers pre-commit hook.
+# Blocks the commit if any of these fail. To bypass: --no-verify (AVOID — see CONTRIBUTING.md).
+
+fail=0
+
+echo "→ Selene..."
+if command -v selene >/dev/null 2>&1; then
+    selene src tests || fail=1
+else
+    echo "  WARN selene not installed (run rokit install)"
+fi
+
+echo "→ StyLua --check..."
+if command -v stylua >/dev/null 2>&1; then
+    stylua --check src tests || fail=1
+else
+    echo "  WARN stylua not installed"
+fi
+
+echo "→ gitleaks (staged only)..."
+if command -v gitleaks >/dev/null 2>&1; then
+    gitleaks protect --staged --redact || fail=1
+else
+    echo "  WARN gitleaks not installed"
+fi
+
+echo "→ strict-Luau scan (src/)..."
+missing=$(find src -name '*.luau' -exec sh -c 'head -n1 "$1" | grep -q "^--!strict" || echo "$1"' _ {} \; 2>/dev/null || true)
+if [ -n "${missing:-}" ]; then
+    echo "  FAIL Files missing --!strict:"
+    echo "$missing" | sed 's/^/    /'
+    fail=1
+fi
+
+echo "→ Lune tests..."
+if command -v lune >/dev/null 2>&1; then
+    lune run tests/run-all.luau || fail=1
+else
+    echo "  WARN lune not installed"
+fi
+
+if [ $fail -ne 0 ]; then
+    echo ""
+    echo "pre-commit failed. Fix the issues, git add, and commit again."
+    echo "   DO NOT use --no-verify without team approval."
+    exit 1
+fi
+
+echo "pre-commit checks passed"
