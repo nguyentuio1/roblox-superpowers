@@ -1,7 +1,8 @@
 --!strict
 local process = require("@lune/process")
 local fs = require("@lune/fs")
-local serde = require("@lune/serde")
+local checkpoint = require("../../../scripts/checkpoint")
+local robloxRules = require("./rules")
 
 type CheckResult = {
     tool: string,
@@ -52,6 +53,20 @@ local function strictLuauScan(root: string): CheckResult
     }
 end
 
+local function collectLuauFiles(root: string): { string }
+    local out = {}
+    local function walk(d: string)
+        if not fs.isDir(d) then return end
+        for _, e in fs.readDir(d) do
+            local p = d .. "/" .. e
+            if fs.isDir(p) then walk(p)
+            elseif p:match("%.luau?$") then table.insert(out, p) end
+        end
+    end
+    walk(root)
+    return out
+end
+
 local target = process.args[1] or "src"
 
 local results = {
@@ -61,12 +76,21 @@ local results = {
     strictLuauScan(target),
 }
 
+-- Roblox AST security rules
+local files = collectLuauFiles(target)
+local robloxViolations = robloxRules.checkAll(files)
+local robloxResult: CheckResult = {
+    tool = "roblox-ast-rules",
+    passed = #robloxViolations == 0,
+    violations = #robloxViolations,
+    output = table.concat(robloxViolations, "\n"),
+}
+table.insert(results, robloxResult)
+
 local report = { checks = results, allPassed = true }
 for _, r in results do if not r.passed then report.allPassed = false end end
 
-local outPath = ".roblox-superpowers/checkpoints/latest/security.json"
-fs.writeDir(".roblox-superpowers/checkpoints/latest")
-fs.writeFile(outPath, serde.encode("json", report, true))
+checkpoint.write("security", report)
 
 print(`Security check: {if report.allPassed then "PASS" else "FAIL"} ({#results} tools ran)`)
 for _, r in results do
