@@ -102,6 +102,20 @@ That's the design talking. If you can't cleanly test without huge setup or 10 mo
 
 Tier 2 tests use the exact same Jest-Lua API; only the runner differs. Keep logic pure when possible so it stays in Tier 1.
 
+## Tier 2 execution (Studio via MCP)
+
+For tests that need Roblox services, run via MCP. Sequence in `references/tier-2-protocol.md`.
+
+Trigger:
+
+```bash
+lune run skills/luau-tdd/scripts/run-tier-2.luau
+```
+
+The script prints the MCP-call sequence the agent must follow. Reading Studio output via `get_playtest_output` and writing results to `.roblox-superpowers/checkpoints/latest/tests.json`.
+
+Tier 2 is slower (1-3 seconds per cycle) than Tier 1 (sub-second). **Prefer Tier 1**: architect your code so most logic is pure, testable in Lune, and only service glue needs Tier 2.
+
 ## Do not
 
 - Write production code without a failing test first.
