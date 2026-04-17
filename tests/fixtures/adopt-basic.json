@@ -1,0 +1,6 @@
+{
+  "skill": "adopting-roblox-superpowers",
+  "scenario": "skill structure exists",
+  "input": {},
+  "expected": { "skill_invoked": "adopting-roblox-superpowers" }
+}
