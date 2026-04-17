@@ -34,8 +34,12 @@ Drives the complete pipeline. Reads input as a natural-language feature descript
        → lune run skills/reading-roblox-state/scripts/check-drift.luau ...
        → if drift.json reports drift > 0, STOP and ask human which side to keep
             ▼
-  [3] Propose approach (briefly — 2-3 sentences, no brainstorming unless asked)
-      → user confirms or redirects
+  [3] Propose approach
+       - If the feature description is unambiguous (e.g., "fix typo in Main.luau"), proceed directly.
+       - If ambiguous or complex (e.g., "rework the inventory system"), invoke
+         `superpowers:brainstorming` to explore requirements and produce a design.
+         → Only proceed past step [3] once design is approved by user.
+       - If superpowers missing, just ask 2-3 clarifying questions before continuing.
             ▼
   [4] luau-tdd/classify-tier (helper) on target files
       → checkpoints/<id>/tier-classification.json

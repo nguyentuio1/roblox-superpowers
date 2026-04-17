@@ -19,3 +19,11 @@ fi
 
 echo "Roblox project detected — use /roblox-feature or the roblox-feature-workflow skill. MCP: $mcp_status."
 echo "Remember: classify tier (1 pure / 2 service / 3 visual). Tier 3 requires human playtest confirmation."
+
+# Check superpowers install status
+sp_status="missing"
+if [ -d "$HOME/.claude/plugins/cache/claude-plugins-official/superpowers" ]; then
+    sp_status="installed"
+fi
+
+echo "superpowers: $sp_status (install for full TDD/branch-finishing discipline)"

@@ -5,6 +5,17 @@ description: Agent-neutral — drive test-driven development in Luau using Jest-
 
 # luau-tdd
 
+## Superpowers integration
+
+This skill invokes `superpowers:test-driven-development` for the TDD discipline layer (RED → GREEN → REFACTOR with mandatory RED verification). If superpowers is installed:
+
+1. Read `superpowers:test-driven-development` SKILL.md and follow its discipline verbatim.
+2. Use *this* skill's Luau/Jest/Lune-specific commands where it says "run tests".
+
+If superpowers is NOT installed:
+- Proceed with the same discipline using only this skill's content.
+- Print once per run: "Install superpowers for the full TDD rigor (https://github.com/obra/superpowers)."
+
 ## When to invoke
 
 - Any new feature, bugfix, refactor in a Roblox project.

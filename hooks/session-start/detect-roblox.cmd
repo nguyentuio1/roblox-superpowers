@@ -12,3 +12,8 @@ where curl >nul 2>&1 && (
 
 echo Roblox project detected — use /roblox-feature or the roblox-feature-workflow skill. MCP: %mcp_status%.
 echo Remember: classify tier (1 pure / 2 service / 3 visual). Tier 3 requires human playtest confirmation.
+
+set sp_status=missing
+if exist "%USERPROFILE%\.claude\plugins\cache\claude-plugins-official\superpowers" set sp_status=installed
+
+echo superpowers: %sp_status% (install for full TDD/branch-finishing discipline)

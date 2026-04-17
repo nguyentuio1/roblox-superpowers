@@ -55,6 +55,17 @@ gh pr create --title "<type>(<scope>): <subject>" --body "$body"
 
 For basic v0.1, just print the PR URL and stop. Full `luau-code-reviewer` dispatch is wired in task 044.
 
+## Superpowers integration for commit/review
+
+If superpowers is installed:
+- **Before push**: invoke `superpowers:finishing-a-development-branch` to verify the branch is ready (tests pass, no uncommitted changes, CHANGELOG updated).
+- **After push**: invoke `superpowers:requesting-code-review` in addition to dispatching `luau-code-reviewer`.
+
+If superpowers is NOT installed:
+- Skip those invocations.
+- The basic commit-flow logic covers the essential checks.
+- Print once: "Install superpowers for stricter branch-finishing discipline."
+
 ## Failure modes
 
 | Failure | Action |
